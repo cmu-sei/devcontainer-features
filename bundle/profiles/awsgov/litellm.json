@@ -1,9 +1,9 @@
 {
   "model_list": [
     {
-      "model_name": "awsgov/fable-5.1",
+      "model_name": "awsgov/fable-5.2",
       "litellm_params": {
-        "model": "bedrock/us-gov.anthropic.claude-fable-5-1",
+        "model": "bedrock/us-gov.anthropic.claude-fable-5-2",
         "aws_region_name": "us-gov-east-1",
         "max_tokens": 32768,
         "drop_params": true

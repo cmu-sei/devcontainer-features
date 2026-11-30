@@ -8,9 +8,9 @@
         "region": "us-gov-east-1"
       },
       "models": {
-        "claude-fable-5.1": {
-          "id": "us-gov.anthropic.claude-fable-5-1",
-          "name": "Claude Fable 5.1"
+        "claude-fable-5.2": {
+          "id": "us-gov.anthropic.claude-fable-5-2",
+          "name": "Claude Fable 5.2"
         },
         "claude-opus-5.5": {
           "id": "us-gov.anthropic.claude-opus-5-5",
