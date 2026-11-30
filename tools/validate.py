@@ -33,7 +33,7 @@ pinned = {value for key, value in pins.items() if re.fullmatch(r"ANTHROPIC_DEFAU
 for fragment in sorted(govcloud.glob("*")):
     if fragment.name == "claude.json" or not fragment.is_file():
         continue
-    for model in sorted(set(re.findall(r"us-gov\.anthropic\.claude-[a-z0-9-]+", fragment.read_text()))):
+    for model in sorted(set(re.findall(r"us-gov\.anthropic\.claude-[a-z0-9.:-]*[a-z0-9]", fragment.read_text()))):
         assert model in pinned, f"{fragment.relative_to(root)} uses {model}, not pinned in awsgov/claude.json"
 
 print(f"Validated {len(features)} feature packages, shell syntax and GovCloud model pins.")
