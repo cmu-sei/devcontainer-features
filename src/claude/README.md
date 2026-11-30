@@ -51,8 +51,9 @@ Code does not need the pins to reach GovCloud: in `us-gov-*` regions its built-i
 switch to the `us-gov.` prefix. The pins exist because a GovCloud account must enable each
 model separately, with an agreement made from the linked commercial account and an
 entitlement in each region. The pins are the model list that the `bedrock` feature's
-entitlement check and `enable-govcloud-models.sh` read, so the models Claude Code calls are
-the models those scripts check and enable. Unpinned, a Claude Code update could move a tier
+entitlement check and the bundle's `enable-govcloud-models.sh` (`.devcontainer/scripts/` in a
+spawned project) read, so the models Claude Code calls are the models those scripts check
+and enable. Unpinned, a Claude Code update could move a tier
 to a model the account has not enabled. The pins also keep `sonnet` and `haiku` on
 `us-gov.anthropic.claude-sonnet-5-5` and `us-gov.anthropic.claude-haiku-5-5`, where the
 built-in defaults name the older 4.5 models. Update them when GovCloud adds a model.
