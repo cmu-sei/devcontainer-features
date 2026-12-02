@@ -5,11 +5,11 @@
       "api": "bedrock-converse-stream",
       "models": [
         {
-          "id": "us-gov.anthropic.claude-fable-5-1",
-          "name": "Claude Fable 5.1 (GovCloud)",
+          "id": "us-gov.anthropic.claude-fable-5-2",
+          "name": "Claude Fable 5.2 (GovCloud)",
           "reasoning": true,
           "input": ["text", "image"],
-          "cost": { "input": 11, "output": 55, "cacheRead": 0.275, "cacheWrite": 13.75 },
+          "cost": { "input": 8.8, "output": 44, "cacheRead": 0.22, "cacheWrite": 11 },
           "contextWindow": 1000000,
           "maxTokens": 128000,
           "thinkingLevelMap": { "off": null, "xhigh": "xhigh", "max": "max" }
@@ -25,15 +25,15 @@
           "thinkingLevelMap": { "xhigh": "xhigh", "max": "max" }
         },
         {
-          "id": "us-gov.anthropic.claude-sonnet-5",
-          "name": "Claude Sonnet 5 (GovCloud)",
+          "id": "us-gov.anthropic.claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5 (GovCloud)",
           "reasoning": true,
           "input": ["text", "image"],
           "cost": { "input": 2, "output": 10, "cacheRead": 0.2, "cacheWrite": 2.5 },
           "contextWindow": 1000000,
           "maxTokens": 128000,
           "compat": { "supportsStrictMode": true },
-          "thinkingLevelMap": { "xhigh": "xhigh", "max": "max" }
+          "thinkingLevelMap": { "off": null, "xhigh": "xhigh", "max": "max" }
         }
       ]
     }

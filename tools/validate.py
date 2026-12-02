@@ -23,4 +23,17 @@ for directory in features:
     for script in directory.rglob("*.sh"):
         subprocess.run(["bash", "-n", str(script)], check=True)
 subprocess.run(["bash", "-n", str(root / "src/grok/bedrock-api-key")], check=True)
-print(f"Validated {len(features)} feature packages and shell syntax.")
+
+# GovCloud enables each model per account and region, and the bedrock feature's check and
+# enable-govcloud-models.sh take their model list from the Claude Code pins. Every Anthropic
+# model another awsgov agent calls must therefore be pinned, or nothing enables it.
+govcloud = root / "bundle/profiles/awsgov"
+pins = json.loads((govcloud / "claude.json").read_text()).get("env", {})
+pinned = {value for key, value in pins.items() if re.fullmatch(r"ANTHROPIC_DEFAULT_.*_MODEL", key)}
+for fragment in sorted(govcloud.glob("*")):
+    if fragment.name == "claude.json" or not fragment.is_file():
+        continue
+    for model in sorted(set(re.findall(r"us-gov\.anthropic\.claude-[a-z0-9.:-]*[a-z0-9]", fragment.read_text()))):
+        assert model in pinned, f"{fragment.relative_to(root)} uses {model}, not pinned in awsgov/claude.json"
+
+print(f"Validated {len(features)} feature packages, shell syntax and GovCloud model pins.")

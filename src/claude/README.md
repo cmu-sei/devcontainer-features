@@ -28,12 +28,12 @@ see [Versions and updates](../../README.md#versions-and-updates).
 
 The feature does not pin Bedrock models. Unpinned, Claude Code resolves each `/model` tier
 to its own built-in Bedrock default, and those defaults move to newer models as Claude Code
-updates. As of Claude Code 2.1.295 in `us-*` regions:
+updates. As of Claude Code 2.1.332 in `us-*` regions:
 
 | Tier | Resolves to |
 | --- | --- |
 | Default model, `opus` | `us.anthropic.claude-opus-5-5` |
-| `fable` | `us.anthropic.claude-fable-5-1` |
+| `fable` | `us.anthropic.claude-fable-5-2` |
 | `sonnet` | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` |
 | `haiku` | `us.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
@@ -46,13 +46,16 @@ Claude Code falls back to an earlier model for that session. To pin a tier anywa
 
 ### GovCloud model pins
 
-GovCloud profiles must keep pinning models in their `claude.json`, using `us-gov.` IDs.
-Claude Code does switch its built-in defaults to the `us-gov.` prefix in `us-gov-*`
-regions, but the GovCloud lineup trails commercial Bedrock, so those defaults can name
-models GovCloud does not offer. For example, the `awsgov` profile pins `sonnet` to
-`us-gov.anthropic.claude-sonnet-5` and, with no Haiku in GovCloud, pins `haiku` to the
-same Sonnet model. The pins are also the model list that the `bedrock` feature's
-entitlement check and `enable-govcloud-models.sh` read. Update them when GovCloud
-adds a model.
+GovCloud profiles keep pinning models in their `claude.json`, using `us-gov.` IDs. Claude
+Code does not need the pins to reach GovCloud: in `us-gov-*` regions its built-in defaults
+switch to the `us-gov.` prefix. The pins exist because a GovCloud account must enable each
+model separately, with an agreement made from the linked commercial account and an
+entitlement in each region. The pins are the model list that the `bedrock` feature's
+entitlement check and the bundle's `enable-govcloud-models.sh` (`.devcontainer/scripts/` in a
+spawned project) read, so the models Claude Code calls are the models those scripts check
+and enable. Unpinned, a Claude Code update could move a tier
+to a model the account has not enabled. The pins also keep `sonnet` and `haiku` on
+`us-gov.anthropic.claude-sonnet-5-5` and `us-gov.anthropic.claude-haiku-5-5`, where the
+built-in defaults name the older 4.5 models. Update them when GovCloud adds a model.
 
 See the [collection README](../../README.md) for the supported base, profiles, persistence, and release process.
