@@ -259,10 +259,16 @@ class RuntimeTests(unittest.TestCase):
         launcher.write_text('#!/bin/bash\necho "$*"\n')
         settings.parent.mkdir()
         for value, calls in [('{}', expected), ('{"updater":{"autoUpdateEnabled":true}}', expected),
-                             ('{"updater":{"autoUpdateEnabled":false}}', ['update']), ('{', ['update'])]:
+                             ('{"updater":{"autoUpdateEnabled":false}}', ['update'])]:
             with self.subTest(settings=value):
                 settings.write_text(value)
                 self.assertEqual(commands(), calls)
+        for value in ['', '{', '{"updater":"x"}', '{"updater":{"autoUpdateEnabled":"true"}}']:
+            with self.subTest(invalid_settings=value):
+                settings.write_text(value)
+                result = self.hook('codex', 'self-update')
+                self.assertEqual(result.stdout.splitlines(), ['update'])
+                self.assertIn('Skipping daemon update', result.stderr)
 
     def test_codex_update_prunes_unused_releases(self):
         self.codex_package(self.home / '.codex', '1.2.3')

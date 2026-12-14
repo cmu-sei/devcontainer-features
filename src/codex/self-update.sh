@@ -21,12 +21,14 @@ daemon_auto_update_enabled() {
     release="$(cat "$daemon/auto-update-version")" || return 1
     [ "$daemon/current" -ef "$daemon/releases/$release" ] || return 1
     [ -e "$settings" ] || return 0
+    # Fail closed on empty or malformed settings rather than override a possible opt-out.
     local enabled
-    enabled="$(jq -c '.updater.autoUpdateEnabled | if . == null then true else . end' "$settings")" || return 1
-    if [ "$enabled" != true ] && [ "$enabled" != false ]; then
-        echo "Skipping daemon update because $settings has no valid update preference." >&2
-    fi
-    [ "$enabled" = true ]
+    enabled="$(jq -c '.updater.autoUpdateEnabled | if . == null then true else . end' "$settings")" || enabled=invalid
+    case "$enabled" in
+        true) return 0 ;;
+        false) return 1 ;;
+        *) echo "Skipping daemon update because $settings has no valid update preference." >&2; return 1 ;;
+    esac
 }
 
 if [ "$status" -eq 0 ] && daemon_auto_update_enabled; then
