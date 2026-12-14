@@ -232,7 +232,9 @@ Installers run during image builds.
 Each container start then runs those six tools' own updaters (`claude update`,
 `codex update`, `grok update`, `opencode upgrade`, `pi update`, `herdr update`) in the
 background, so the start does not wait on downloads and the tools update in parallel.
-An update takes effect the next time the tool launches. Output goes to
+CLI updates take effect the next time the tool launches. The Codex feature also runs
+`codex app-server daemon update` for eligible [managed daemons](src/codex/README.md).
+This can restart a running daemon and interrupt active work. Output goes to
 `~/.cache/org-features/<feature>-update.log`. A feature with a pinned `version` skips
 its update; set `ORG_FEATURES_AUTO_UPDATE=false` in the container environment to skip
 all of them. Claude Code also keeps its own automatic updater.
@@ -289,6 +291,9 @@ docker run --rm --network none -v "$PWD:/repo:ro" \
 # Full installation smoke tests (downloads upstream tools):
 devcontainer features test --skip-scenarios --remote-user vscode \
   --base-image mcr.microsoft.com/devcontainers/python:3.14-trixie --project-folder .
+# Optional live Codex upgrade test. Choose an older release for this platform from
+# ~/.codex/packages/app-server-daemon/releases/ on a machine with the standalone CLI.
+tools/runtime-tests/codex-daemon.sh ~/.codex/packages/app-server-daemon/releases/0.170.0-x86_64-unknown-linux-musl
 # Behind the corporate proxy, use your already certificate-enabled base instead:
 bash tools/test-base.sh YOUR-CERTIFICATE-ENABLED-BASE
 ```
