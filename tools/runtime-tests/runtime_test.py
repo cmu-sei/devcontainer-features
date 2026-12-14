@@ -269,6 +269,12 @@ class RuntimeTests(unittest.TestCase):
                 result = self.hook('codex', 'self-update')
                 self.assertEqual(result.stdout.splitlines(), ['update'])
                 self.assertIn('Skipping daemon update', result.stderr)
+        # A dangling link may hide an opt-out on an unmounted volume.
+        settings.unlink()
+        settings.symlink_to(self.root / 'missing settings.json')
+        result = self.hook('codex', 'self-update')
+        self.assertEqual(result.stdout.splitlines(), ['update'])
+        self.assertIn('Skipping daemon update', result.stderr)
 
     def test_codex_update_prunes_unused_releases(self):
         self.codex_package(self.home / '.codex', '1.2.3')

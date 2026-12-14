@@ -41,6 +41,8 @@ for state in stopped running; do
             (if $state == "running" then .runningVersion == .installedVersion else .runningVersion == null end))' < "$HOME/result"
         [ "$daemon/current" -ef "$daemon/releases/$(cat "$daemon/auto-update-version")" ]
     done
-    "$cli" app-server daemon stop
+    if [ "$state" = running ]; then
+        "$cli" app-server daemon stop
+    fi
     mv "$daemon" "$HOME/$state"
 done

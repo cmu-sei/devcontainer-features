@@ -20,7 +20,12 @@ daemon_auto_update_enabled() {
     [ -x "$daemon/current/bin/codex" ] && [ -s "$daemon/auto-update-version" ] || return 1
     release="$(cat "$daemon/auto-update-version")" || return 1
     [ "$daemon/current" -ef "$daemon/releases/$release" ] || return 1
-    [ -e "$settings" ] || return 0
+    # A dangling link still counts as present so it fails closed below.
+    [ -e "$settings" ] || [ -L "$settings" ] || return 0
+    if ! command -v jq >/dev/null; then
+        echo "Skipping daemon update because jq is not installed to read $settings." >&2
+        return 1
+    fi
     # Fail closed on empty or malformed settings rather than override a possible opt-out.
     local enabled
     enabled="$(jq -c '.updater.autoUpdateEnabled | if . == null then true else . end' "$settings")" || enabled=invalid
@@ -32,7 +37,8 @@ daemon_auto_update_enabled() {
 }
 
 if [ "$status" -eq 0 ] && daemon_auto_update_enabled; then
-    codex app-server daemon update || status=$?
+    # Bounded so a stalled update service cannot block the release cleanup below.
+    timeout 300 codex app-server daemon update || status=$?
 fi
 
 root="$HOME/.codex/packages/standalone"
