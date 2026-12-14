@@ -10,6 +10,23 @@ export PATH="$HOME/.local/bin:$PATH"
 codex update
 status=$?
 
+# An explicit daemon update can undo a pin or override disabled automatic updates.
+# The installer records the selected latest-channel release in auto-update-version.
+daemon_auto_update_enabled() {
+    local codex_home="${CODEX_HOME:-$HOME/.codex}"
+    local daemon="$codex_home/packages/app-server-daemon"
+    local settings="$codex_home/app-server-daemon/settings.json"
+    local release
+    [ -x "$daemon/current/bin/codex" ] && [ -s "$daemon/auto-update-version" ] || return 1
+    release="$(cat "$daemon/auto-update-version")" || return 1
+    [ "$daemon/current" -ef "$daemon/releases/$release" ] || return 1
+    [ ! -e "$settings" ] || jq -e '.updater.autoUpdateEnabled | . == null or . == true' "$settings" >/dev/null
+}
+
+if [ "$status" -eq 0 ] && daemon_auto_update_enabled; then
+    codex app-server daemon update --yes || status=$?
+fi
+
 root="$HOME/.codex/packages/standalone"
 keep=()
 [ -L "$root/current" ] && keep+=("$(readlink -f "$root/current")")

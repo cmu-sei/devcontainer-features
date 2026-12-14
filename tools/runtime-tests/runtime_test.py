@@ -221,6 +221,38 @@ class RuntimeTests(unittest.TestCase):
         self.hook('grok', 'self-update')
         self.assertEqual([p.name for p in downloads.iterdir()], ['grok-1.0.50-linux-x86_64'])
 
+    def test_codex_updates_only_an_existing_automatic_daemon(self):
+        launcher = self.home / '.local/bin/codex'
+        launcher.parent.mkdir(parents=True)
+        launcher.write_text('#!/bin/bash\necho "$*"\n')
+        launcher.chmod(0o755)
+        codex_home = self.home / '.codex'
+        self.env['CODEX_HOME'] = str(codex_home)
+        daemon = codex_home / 'packages/app-server-daemon'
+        settings = codex_home / 'app-server-daemon/settings.json'
+        marker = daemon / 'auto-update-version'
+
+        def commands():
+            return self.hook('codex', 'self-update').stdout.splitlines()
+
+        self.assertEqual(commands(), ['update'])
+        release = daemon / 'releases/1.2.3'
+        (release / 'bin').mkdir(parents=True)
+        (release / 'bin/codex').symlink_to(launcher)
+        (daemon / 'current').symlink_to(release)
+        self.assertEqual(commands(), ['update'])  # Pinned release
+        marker.write_text('1.2.2')
+        self.assertEqual(commands(), ['update'])
+        marker.write_text(release.name)
+        expected = ['update', 'app-server daemon update --yes']
+        self.assertEqual(commands(), expected)
+        settings.parent.mkdir()
+        for value, calls in [('{}', expected), ('{"updater":{"autoUpdateEnabled":true}}', expected),
+                             ('{"updater":{"autoUpdateEnabled":false}}', ['update']), ('{', ['update'])]:
+            with self.subTest(settings=value):
+                settings.write_text(value)
+                self.assertEqual(commands(), calls)
+
     def test_codex_update_prunes_unused_releases(self):
         self.codex_package(self.home / '.codex', '1.2.3')
         self.hook('codex')
