@@ -291,6 +291,9 @@ docker run --rm --network none -v "$PWD:/repo:ro" \
 # Full installation smoke tests (downloads upstream tools):
 devcontainer features test --skip-scenarios --remote-user vscode \
   --base-image mcr.microsoft.com/devcontainers/python:3.14-trixie --project-folder .
+# Optional live Codex upgrade test. Choose an older release for this platform from
+# ~/.codex/packages/app-server-daemon/releases/ on a machine with the standalone CLI.
+tools/runtime-tests/codex-daemon.sh ~/.codex/packages/app-server-daemon/releases/0.170.0-x86_64-unknown-linux-musl
 # Behind the corporate proxy, use your already certificate-enabled base instead:
 bash tools/test-base.sh YOUR-CERTIFICATE-ENABLED-BASE
 ```

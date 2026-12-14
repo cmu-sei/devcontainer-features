@@ -34,9 +34,11 @@ for state in stopped running; do
     fi
     for expected in updated noUpdate; do
         timeout 180 bash "$hook" </dev/null > "$HOME/result"
-        tail -n 1 "$HOME/result" | jq -e --arg expected "$expected" --arg state "$state" '
+        jq -Rne --arg expected "$expected" --arg state "$state" '
+            [inputs | fromjson? | objects | select(has("managedCodexPath"))] |
+            length == 1 and (.[0] |
             .status == $expected and
-            (if $state == "running" then .runningVersion == .installedVersion else .runningVersion == null end)'
+            (if $state == "running" then .runningVersion == .installedVersion else .runningVersion == null end))' < "$HOME/result"
         [ "$daemon/current" -ef "$daemon/releases/$(cat "$daemon/auto-update-version")" ]
     done
     "$cli" app-server daemon stop
