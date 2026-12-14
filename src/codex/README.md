@@ -16,10 +16,13 @@ Installs the OpenAI Codex CLI via the official installer script.
 
 Each container start runs `codex update` in the background unless `version` pins a release;
 see [Versions and updates](../../README.md#versions-and-updates).
-After a successful CLI update, the feature runs `codex app-server daemon update --yes`
-for an existing latest-channel daemon with automatic updates enabled. This keeps the
+After a successful CLI update, the feature runs `codex app-server daemon update`
+for a separately installed latest-channel daemon with automatic updates enabled. This keeps the
 daemon current even when you only use `codex exec`. An update can restart a running
 daemon and interrupt active work. A stopped daemon stays stopped.
+The updater runs with the container startup environment. Set a custom `CODEX_HOME` in
+the container environment so the hook can find it. Legacy daemons share the CLI
+package and pick up its update on their next launch.
 After updating, it deletes installed Codex releases that neither `current` nor a running
 `codex` uses, so old releases do not pile up on the persisted volume.
 

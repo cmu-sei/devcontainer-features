@@ -20,11 +20,17 @@ daemon_auto_update_enabled() {
     [ -x "$daemon/current/bin/codex" ] && [ -s "$daemon/auto-update-version" ] || return 1
     release="$(cat "$daemon/auto-update-version")" || return 1
     [ "$daemon/current" -ef "$daemon/releases/$release" ] || return 1
-    [ ! -e "$settings" ] || jq -e '.updater.autoUpdateEnabled | . == null or . == true' "$settings" >/dev/null
+    [ -e "$settings" ] || return 0
+    local enabled
+    enabled="$(jq -c '.updater.autoUpdateEnabled | if . == null then true else . end' "$settings")" || return 1
+    if [ "$enabled" != true ] && [ "$enabled" != false ]; then
+        echo "Skipping daemon update because $settings has no valid update preference." >&2
+    fi
+    [ "$enabled" = true ]
 }
 
 if [ "$status" -eq 0 ] && daemon_auto_update_enabled; then
-    codex app-server daemon update --yes || status=$?
+    codex app-server daemon update || status=$?
 fi
 
 root="$HOME/.codex/packages/standalone"

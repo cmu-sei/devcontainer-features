@@ -244,13 +244,18 @@ class RuntimeTests(unittest.TestCase):
         marker.write_text('1.2.2')
         self.assertEqual(commands(), ['update'])
         marker.write_text(release.name)
-        expected = ['update', 'app-server daemon update --yes']
+        expected = ['update', 'app-server daemon update']
         self.assertEqual(commands(), expected)
         launcher.write_text('#!/bin/bash\necho "$*"\nexit 7\n')
         with self.assertRaises(subprocess.CalledProcessError) as failed:
             commands()
         self.assertEqual(failed.exception.stdout.splitlines(), ['update'])
         self.assertEqual(failed.exception.returncode, 7)
+        launcher.write_text('#!/bin/bash\necho "$*"\n[ "$*" = update ] || exit 8\n')
+        with self.assertRaises(subprocess.CalledProcessError) as failed:
+            commands()
+        self.assertEqual(failed.exception.stdout.splitlines(), expected)
+        self.assertEqual(failed.exception.returncode, 8)
         launcher.write_text('#!/bin/bash\necho "$*"\n')
         settings.parent.mkdir()
         for value, calls in [('{}', expected), ('{"updater":{"autoUpdateEnabled":true}}', expected),
