@@ -226,7 +226,7 @@ class RuntimeTests(unittest.TestCase):
         launcher.parent.mkdir(parents=True)
         launcher.write_text('#!/bin/bash\necho "$*"\n')
         launcher.chmod(0o755)
-        codex_home = self.home / '.codex'
+        codex_home = self.root / 'custom codex home'
         self.env['CODEX_HOME'] = str(codex_home)
         daemon = codex_home / 'packages/app-server-daemon'
         settings = codex_home / 'app-server-daemon/settings.json'
@@ -246,6 +246,12 @@ class RuntimeTests(unittest.TestCase):
         marker.write_text(release.name)
         expected = ['update', 'app-server daemon update --yes']
         self.assertEqual(commands(), expected)
+        launcher.write_text('#!/bin/bash\necho "$*"\nexit 7\n')
+        with self.assertRaises(subprocess.CalledProcessError) as failed:
+            commands()
+        self.assertEqual(failed.exception.stdout.splitlines(), ['update'])
+        self.assertEqual(failed.exception.returncode, 7)
+        launcher.write_text('#!/bin/bash\necho "$*"\n')
         settings.parent.mkdir()
         for value, calls in [('{}', expected), ('{"updater":{"autoUpdateEnabled":true}}', expected),
                              ('{"updater":{"autoUpdateEnabled":false}}', ['update']), ('{', ['update'])]:
