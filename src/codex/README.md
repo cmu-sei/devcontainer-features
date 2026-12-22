@@ -29,7 +29,7 @@ After updating, it deletes installed Codex releases that neither `current` nor a
 The bundled commercial `aws` profile defaults to GPT-6.2 Sol
 (`us.openai.gpt-6.2-sol`) through Bedrock Runtime in `us-east-1`. Codex 0.171.0
 added GPT-6.2 Sol to its model catalogs; use that version or newer
-with this profile. Rebuild the container to install the updated CLI and regenerate
+with this profile (0.177.3 or newer to also get GPT-6.3 Astra on Bedrock). Rebuild the container to install the updated CLI and regenerate
 the model picker. Existing user model/provider settings still take precedence.
 See the [Codex changelog](https://learn.chatgpt.com/docs/changelog) and
 [AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html).

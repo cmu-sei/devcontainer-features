@@ -161,7 +161,9 @@ As of 0.87.0, Pi uses the models' default reasoning on this route; its thinking 
 does not send an OpenAI reasoning-effort override.
 
 Codex installs its latest release. GPT-6.2 Sol was added to the Codex model catalogs
-in 0.171.0, so a pinned `version` must be at least that. The container generates its
+in 0.171.0, so a pinned `version` must be at least that for the default model; GPT-6.3
+Astra's Bedrock entries arrived in 0.177.3, so the full picker above needs 0.177.3 or
+newer. The container generates its
 picker from the installed CLI and removes `global.*` entries, preserving each `us.`
 entry and its upstream metadata. No predecessor templates are needed.
 See the [Codex changelog](https://learn.chatgpt.com/docs/changelog) and the AWS
