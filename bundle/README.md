@@ -172,8 +172,8 @@ See the [Codex changelog](https://learn.chatgpt.com/docs/changelog) and the AWS
 and [GPT-6.3 Astra](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html)
 model cards.
 
-Pi's entries, and OpenCode's catalog, give these models' 1,050,000-token context
-and 128,000-token output limits.
+Pi's and OpenCode's profile entries (and, for GPT-6.3 Astra, OpenCode's catalog)
+give these models' 1,050,000-token context and 128,000-token output limits.
 Displayed costs use commercial US rates, including the regional premium.
 See the official [Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol),
 [Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra),
