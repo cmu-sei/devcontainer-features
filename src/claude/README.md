@@ -28,13 +28,13 @@ see [Versions and updates](../../README.md#versions-and-updates).
 
 The feature does not pin Bedrock models. Unpinned, Claude Code resolves each `/model` tier
 to its own built-in Bedrock default, and those defaults move to newer models as Claude Code
-updates. As of Claude Code 2.1.332 in `us-*` regions:
+updates. As of Claude Code 2.1.355 in `us-*` regions:
 
 | Tier | Resolves to |
 | --- | --- |
-| Default model, `opus` | `us.anthropic.claude-opus-5-5` |
+| Default model, `opus` | `us.anthropic.claude-opus-5-6` |
 | `fable` | `us.anthropic.claude-fable-5-2` |
-| `sonnet` | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` |
+| `sonnet` | `us.anthropic.claude-sonnet-5-6` |
 | `haiku` | `us.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
 Background tasks such as session titles use the default Sonnet model unless
@@ -55,7 +55,7 @@ entitlement check and the bundle's `enable-govcloud-models.sh` (`.devcontainer/s
 spawned project) read, so the models Claude Code calls are the models those scripts check
 and enable. Unpinned, a Claude Code update could move a tier
 to a model the account has not enabled. The pins also keep `sonnet` and `haiku` on
-`us-gov.anthropic.claude-sonnet-5-5` and `us-gov.anthropic.claude-haiku-5-5`, where the
+`us-gov.anthropic.claude-sonnet-5-6` and `us-gov.anthropic.claude-haiku-5-5`, where the
 built-in defaults name the older 4.5 models. Update them when GovCloud adds a model.
 
 See the [collection README](../../README.md) for the supported base, profiles, persistence, and release process.

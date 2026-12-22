@@ -26,13 +26,13 @@ package and pick up its update on their next launch.
 After updating, it deletes installed Codex releases that neither `current` nor a running
 `codex` uses, so old releases do not pile up on the persisted volume.
 
-The bundled commercial `aws` profile defaults to GPT-6.1 Sol
-(`us.openai.gpt-6.1-sol`) through Bedrock Runtime in `us-east-1`. Codex 0.159.1
-added native GPT-6.1 Sol entries to its Bedrock catalogs; use that version or newer
-with this profile. Rebuild the container to install the updated CLI and regenerate
+The bundled commercial `aws` profile defaults to GPT-6.2 Sol
+(`us.openai.gpt-6.2-sol`) through Bedrock Runtime in `us-east-1`. Codex 0.171.0
+added GPT-6.2 Sol to its model catalogs; use that version or newer
+with this profile (0.177.3 or newer to also get GPT-6.3 Astra on Bedrock). Rebuild the container to install the updated CLI and regenerate
 the model picker. Existing user model/provider settings still take precedence.
 See the [Codex changelog](https://learn.chatgpt.com/docs/changelog) and
-[AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-sol.html).
+[AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html).
 
 Codex keeps its packages in `~/.codex` (persisted at `~/.data/codex`) so `codex update`
 works. Rebuilding resets Codex to the release installed in the image (the latest at build
