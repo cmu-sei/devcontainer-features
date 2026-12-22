@@ -29,7 +29,7 @@
           "name": "Claude Sonnet 5.6 (GovCloud)",
           "reasoning": true,
           "input": ["text", "image"],
-          "cost": { "input": 2, "output": 10, "cacheRead": 0.2, "cacheWrite": 2.5 },
+          "cost": { "input": 2.4, "output": 12, "cacheRead": 0.12, "cacheWrite": 3 },
           "contextWindow": 1000000,
           "maxTokens": 128000,
           "compat": { "supportsStrictMode": true },
