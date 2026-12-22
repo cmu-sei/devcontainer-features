@@ -50,6 +50,11 @@ Two things to know about the Bedrock models (`aws/*`) in the chat UI:
 
 The per-chat **Reasoning Effort** control works on every `aws/*` model and overrides the proxy's default. **Temperature** and **Top P** are silently ignored for `aws/*` models — Bedrock rejects them on these models, so the proxy strips them rather than failing your message.
 
+Scripts calling the proxy's API directly should know two more things about the Claude 5.6 models (`aws/opus-5.6`, `aws/sonnet-5.6`, `awsgov/sonnet-5.6`):
+
+- **A forced tool choice is rejected.** Bedrock accepts only `auto` and `none` for `tool_choice` on these models, so `"required"` or a named tool returns a 400 error. Send tools with the default `auto`.
+- **JSON schema output (`response_format`) uses Bedrock's native structured output.** That relies on the model list LiteLLM downloads when it starts; LiteLLM 1.93.0's built-in fallback list doesn't include the Claude 5.6 models yet. If the download fails (for example, behind a firewall that blocks `raw.githubusercontent.com`), a JSON schema request falls back to a forced tool call and gets the same 400.
+
 Open WebUI starts automatically alongside the LiteLLM proxy (only when a profile shipped models). It runs in single-user mode with authentication disabled, since it listens on localhost only inside your dev container. Its database and uploads persist to `~/.data/open-webui/`, and logs are written to `~/.data/open-webui/open-webui.log`.
 
 These services (LiteLLM, Open WebUI, the Open Terminal sandbox, and SearXNG) are managed by [supervisord](http://supervisord.org), which restarts any that crash. Its status dashboard is at **`http://localhost:6090`** (forwarded to your host); inside the container you can also run `supervisorctl status`. (A shell alias points `supervisorctl` at this repo's config for you, since the control endpoint is `:6090` rather than its default `:9001` — so run it bare, without `-c`.)

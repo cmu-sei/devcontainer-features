@@ -16,7 +16,7 @@
         "aws_region_name": "us-east-1",
         "max_tokens": 32768,
         "drop_params": true,
-        "additional_drop_params": ["temperature", "top_p", "tool_choice"]
+        "additional_drop_params": ["temperature", "top_p"]
       },
       "model_info": {
         "mode": "chat",
@@ -48,7 +48,7 @@
         "aws_region_name": "us-east-1",
         "max_tokens": 32768,
         "drop_params": true,
-        "additional_drop_params": ["temperature", "top_p", "tool_choice"]
+        "additional_drop_params": ["temperature", "top_p"]
       },
       "model_info": {
         "mode": "chat",

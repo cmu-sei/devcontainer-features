@@ -49,8 +49,7 @@
         "drop_params": true,
         "additional_drop_params": [
           "temperature",
-          "top_p",
-          "tool_choice"
+          "top_p"
         ]
       },
       "model_info": {
