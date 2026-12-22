@@ -25,14 +25,14 @@ Send a chat completion (use a model name from the list above):
 ```bash
 curl http://localhost:7010/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model": "aws/sonnet-5", "messages": [{"role": "user", "content": "Hello!"}]}'
+  -d '{"model": "aws/sonnet-5.6", "messages": [{"role": "user", "content": "Hello!"}]}'
 ```
 
 The model names exposed depend on the active profiles:
 
 | Profile | Model names |
 |---------|-------------|
-| `aws` | `aws/fable-5.2`, `aws/opus-5.5`, `aws/sonnet-5`, `aws/gpt-6-sol`, `aws/gpt-6-luna`, `aws/gpt-6-astra`, `aws/gpt-5.6-terra`, `aws/grok-4.6` |
+| `aws` | `aws/fable-5.2`, `aws/opus-5.6`, `aws/sonnet-5.6`, `aws/gpt-6.2-sol`, `aws/gpt-6-luna`, `aws/gpt-6.3-astra`, `aws/gpt-6.1-terra`, `aws/grok-4.6` |
 | `awsgov` | `awsgov/fable-5.2`, `awsgov/opus-5.5`, `awsgov/sonnet-5.5`, `awsgov/grok-4.6` |
 | `opal` | `opal/gpt-oss-120b`, `opal/gemma-4-26b` |
 | `etc` | `etc/gpt-oss-120b` |
@@ -46,7 +46,7 @@ For a graphical chat experience, the container also runs [Open WebUI](https://op
 Two things to know about the Bedrock models (`aws/*`) in the chat UI:
 
 - **No "Thinking" block.** Claude on Bedrock returns its reasoning encrypted, and the GPT models hide theirs entirely, so the collapsible Thinking panel stays empty for every `aws/*` model. Only `opal/gpt-oss-120b` streams visible reasoning. The models still reason — you just can't see it, and Bedrock doesn't report those tokens.
-- **`aws/gpt-6-astra` can be slow to start.** It reasons silently before emitting a single token, so the reply may sit empty for anything from a couple of seconds to a minute before it appears. It is thinking, not stuck. Lowering **Reasoning Effort** in the chat controls (the sliders icon → Advanced Params) shortens the wait — the proxy already defaults it to `low` — and raising it lengthens it.
+- **`aws/gpt-6.3-astra` can be slow to start.** It reasons silently before emitting a single token, so the reply may sit empty for anything from a couple of seconds to a minute before it appears. It is thinking, not stuck. Lowering **Reasoning Effort** in the chat controls (the sliders icon → Advanced Params) shortens the wait — the proxy already defaults it to `low` — and raising it lengthens it.
 
 The per-chat **Reasoning Effort** control works on every `aws/*` model and overrides the proxy's default. **Temperature** and **Top P** are silently ignored for `aws/*` models — Bedrock rejects them on these models, so the proxy strips them rather than failing your message.
 
@@ -115,7 +115,7 @@ Nothing is written to a project-level `.claude/settings.json`; if you create one
 
 ### Pinned models
 
-Under the `aws` profile Claude Code is not pinned: its `claude.json` is empty, and each `/model` tier resolves to Claude Code's built-in Bedrock default, which moves to newer models as Claude Code updates (see the claude feature's README). GovCloud keeps its pins, because each GovCloud model must be enabled in the account and the pins are the list the enablement check and `enable-govcloud-models.sh` read: which model each of `opus`/`sonnet`/`haiku` resolves to under `awsgov` is defined in `.devcontainer/profiles/awsgov/claude.json`, alongside the equivalent files for the other agents (`litellm.json`, `opencode.json`, `models.json`, `config.toml`, `grok.toml`). On every container create, `postcreate.sh` merges the configured profiles' entries into the `env` block of the **user-level** `~/.claude/settings.json`; the `/model` picker is left stock, so every family listed there — Fable included — is offered. Because the fragment is tracked in git and re-read on every create, a model bump reaches you on your next rebuild after a `git pull`. LiteLLM, OpenCode, and Pi offer the same three families in both Bedrock profiles: Fable 5.2, Opus 5.5, and Sonnet 5 under `aws` or Sonnet 5.5 under `awsgov`, so every Anthropic model they call under `awsgov` is also in the pin list; OpenCode gets the commercial models from its built-in catalog, while the other entries come from the sibling files in each profile directory. They also offer xAI's Grok 4.6 where supported, which is the model behind the Grok CLI (see below); Pi's picker shows only the profile's listed models, so Haiku is not offered there.
+Under the `aws` profile Claude Code is not pinned: its `claude.json` is empty, and each `/model` tier resolves to Claude Code's built-in Bedrock default, which moves to newer models as Claude Code updates (see the claude feature's README). GovCloud keeps its pins, because each GovCloud model must be enabled in the account and the pins are the list the enablement check and `enable-govcloud-models.sh` read: which model each of `opus`/`sonnet`/`haiku` resolves to under `awsgov` is defined in `.devcontainer/profiles/awsgov/claude.json`, alongside the equivalent files for the other agents (`litellm.json`, `opencode.json`, `models.json`, `config.toml`, `grok.toml`). On every container create, `postcreate.sh` merges the configured profiles' entries into the `env` block of the **user-level** `~/.claude/settings.json`; the `/model` picker is left stock, so every family listed there — Fable included — is offered. Because the fragment is tracked in git and re-read on every create, a model bump reaches you on your next rebuild after a `git pull`. LiteLLM, OpenCode, and Pi offer the same three families in both Bedrock profiles: Fable 5.2, Opus 5.6, and Sonnet 5.6 under `aws`, or Fable 5.2, Opus 5.5, and Sonnet 5.5 under `awsgov`, so every Anthropic model they call under `awsgov` is also in the pin list; OpenCode gets the commercial models from its built-in catalog (the `aws` profile's `opencode.json` adds Opus 5.6 and Sonnet 5.6, which that catalog does not list yet), while the other entries come from the sibling files in each profile directory. They also offer xAI's Grok 4.6 where supported, which is the model behind the Grok CLI (see below); Pi's picker shows only the profile's listed models, so Haiku is not offered there.
 
 ### Grok CLI
 
@@ -145,36 +145,35 @@ You can install and manage skills yourself at any time with `npx skills add <own
 
 ## OpenAI models on commercial AWS
 
-The `aws` profile defaults Codex to **GPT-6.1 Sol** (`us.openai.gpt-6.1-sol`), with
-**GPT-6 Luna** also available in `/model`. Both use Bedrock Runtime in `us-east-1`
-with the profile's existing AWS credentials. Astra and GPT-5.6 Terra remain
-available in the installed CLI catalog. GPT-6.1 Sol launched on commercial
-Bedrock on September 29, 2026; this release does not imply 6.1 Astra or Luna models.
+The `aws` profile defaults Codex to **GPT-6.2 Sol** (`us.openai.gpt-6.2-sol`), with
+**GPT-6.3 Astra**, **GPT-6 Luna**, and **GPT-6.1 Terra** also available in `/model`.
+All use Bedrock Runtime in `us-east-1` with the profile's existing AWS credentials.
 User settings in `~/.codex/config.toml` take precedence over the profile;
 use `/model` to change an existing selection.
 
-Pi and OpenCode offer `amazon-bedrock/us.openai.gpt-6-sol` and
-`amazon-bedrock/us.openai.gpt-6-luna` through Bedrock Converse. The optional chat
-stack offers `aws/gpt-6-sol` and `aws/gpt-6-luna` through Mantle in `us-east-1`,
-with low reasoning effort by default and per-chat overrides supported.
+Pi offers `amazon-bedrock/us.openai.gpt-6.2-sol`, `us.openai.gpt-6.3-astra`, and
+`us.openai.gpt-6-luna` through Bedrock Converse; OpenCode lists them from its
+built-in catalog. The optional chat stack offers `aws/gpt-6.2-sol`,
+`aws/gpt-6.3-astra`, `aws/gpt-6-luna`, and `aws/gpt-6.1-terra` through Mantle in
+`us-east-1`, with low reasoning effort by default (Sol, Astra, Luna) and per-chat
+overrides supported.
 As of 0.87.0, Pi uses the models' default reasoning on this route; its thinking selector
 does not send an OpenAI reasoning-effort override.
 
-Codex installs its latest release. Native GPT-6.1 Sol entries were added to the
-Bedrock Runtime and Mantle catalogs in 0.159.1, so a pinned `version` must be at least
-that. The container generates its picker
-from the installed CLI and removes `global.*` entries, preserving the US-only
-`us.openai.gpt-6.1-sol` entry and its upstream metadata. No predecessor templates
-are needed. GPT-6.1 Sol is also served by Mantle in `us-east-1` as
-`openai.gpt-6.1-sol`; it has no global inference profile at launch.
-See the [Codex changelog](https://learn.chatgpt.com/docs/changelog) and
-[AWS GPT-6.1 Sol model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-sol.html).
+Codex installs its latest release. GPT-6.2 Sol was added to the Codex model catalogs
+in 0.171.0, so a pinned `version` must be at least that. The container generates its
+picker from the installed CLI and removes `global.*` entries, preserving each `us.`
+entry and its upstream metadata. No predecessor templates are needed.
+See the [Codex changelog](https://learn.chatgpt.com/docs/changelog) and the AWS
+[GPT-6.2 Sol](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html)
+and [GPT-6.3 Astra](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html)
+model cards.
 
-Pi, OpenCode, and the optional chat stack retain their GPT-6 Sol/Luna selections.
-Pi and OpenCode declare those models' 1,050,000-token context and 128,000-token
-output limits.
+Pi's entries, and OpenCode's catalog, give these models' 1,050,000-token context
+and 128,000-token output limits.
 Displayed costs use commercial US rates, including the regional premium.
-See the official [Sol](https://developers.openai.com/api/docs/models/gpt-6-sol),
+See the official [Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol),
+[Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra),
 [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), and
 [pricing](https://developers.openai.com/api/docs/pricing) documentation.
 

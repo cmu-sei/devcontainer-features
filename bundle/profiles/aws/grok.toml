@@ -12,7 +12,7 @@
 # is Region-scoped, hence one auth provider per Region. Mantle serves
 # xai.grok-4.6 in us-west-2 only in the commercial partition (us-east-1 returns
 # "The model 'xai.grok-4.6' does not exist"), so the Region here deliberately
-# differs from profile.env's AWS_REGION=us-east-1 — same split as gpt-6-astra.
+# differs from profile.env's AWS_REGION=us-east-1.
 # Mantle rejects `reasoning.summary`, hence reasoning_summary = "none".
 
 [auth_provider.bedrock-us-west-2]

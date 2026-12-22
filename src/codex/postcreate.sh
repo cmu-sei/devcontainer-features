@@ -89,7 +89,7 @@ fi
 # --- Codex model picker: drop the duplicate `global.` ids ---
 # Bedrock Runtime lists some OpenAI models under both global.openai.* and
 # us.openai.* inference profiles. Drop global entries to avoid duplicates while
-# retaining US-only models such as GPT-6.1 Sol. model_catalog_json replaces
+# retaining models that have only a us. profile. model_catalog_json replaces
 # Codex's built-in catalog with the filtered file.
 #
 # It must be GENERATED, not tracked: a catalog entry REPLACES the built-in one and Codex

@@ -7,15 +7,14 @@
 # The provider is amazon-bedrock-runtime, not amazon-bedrock (Bedrock
 # Mantle). The Runtime route is the regional OpenAI-compatible endpoint
 # https://bedrock-runtime.<region>.amazonaws.com/openai/v1, and it accepts
-# the `global.`/`us.` cross-region inference-profile ids — so GPT-6.1 Sol,
-# Luna, Astra, and the GPT-5.6 family are reachable from one Region.
-# GPT-6.1 Sol supports the US inference profile (no global profile).
-# Sol and Luna also support Mantle in us-east-1; Astra needs us-west-2
-# on that route. Runtime keeps all of them on the profile's us-east-1.
+# the `global.`/`us.` cross-region inference-profile ids — so GPT-6.2 Sol,
+# GPT-6.3 Astra, Luna, Terra, and the older GPT-6/5.6 models are reachable
+# from one Region. Runtime keeps all of them on the profile's us-east-1.
 #
 # Mantle fallback, if the Runtime route ever regresses: set
-# model_provider = "amazon-bedrock", model = "openai.gpt-6.1-sol".
-# AWS_REGION=us-east-1 serves Sol and Luna there, but not Astra.
+# model_provider = "amazon-bedrock", model = "openai.gpt-6.2-sol".
+# AWS_REGION=us-east-1 serves GPT-6.2 Sol and GPT-6.3 Astra there; the
+# older GPT-6 Astra is served on Mantle only in us-west-2.
 #
 # The model id carries the `us.` prefix, not `global.`, to match the
 # us-only model catalog postcreate.sh generates (it strips the duplicate
@@ -23,7 +22,7 @@
 # catalog: an id the catalog does not list falls back to generic metadata,
 # which re-breaks model_reasoning_summary below.
 model_provider = "amazon-bedrock-runtime"
-model = "us.openai.gpt-6.1-sol"
+model = "us.openai.gpt-6.2-sol"
 model_reasoning_effort = "medium"
 sandbox_mode = "danger-full-access"
 
