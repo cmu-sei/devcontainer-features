@@ -22,7 +22,7 @@
           "temperature": false,
           "tool_call": true,
           "modalities": {
-            "input": ["text", "image"],
+            "input": ["text", "image", "pdf"],
             "output": ["text"]
           },
           "limit": {
@@ -45,7 +45,7 @@
           "temperature": false,
           "tool_call": true,
           "modalities": {
-            "input": ["text", "image"],
+            "input": ["text", "image", "pdf"],
             "output": ["text"]
           },
           "limit": {

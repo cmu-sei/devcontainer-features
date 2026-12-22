@@ -37,6 +37,10 @@ updates. As of Claude Code 2.1.355 in `us-*` regions:
 | `sonnet` | `us.anthropic.claude-sonnet-5-6` |
 | `haiku` | `us.anthropic.claude-haiku-4-5-20251001-v1:0` |
 
+Fable and Opus 5.6 run only when the account's Bedrock data retention mode in that region is
+`aws_review`; the `bedrock` feature sets it on container create (see the bundle README's
+Data retention section).
+
 Background tasks such as session titles use the default Sonnet model unless
 `ANTHROPIC_DEFAULT_HAIKU_MODEL` is set. When a default is not enabled in the account,
 Claude Code falls back to an earlier model for that session. To pin a tier anyway, set

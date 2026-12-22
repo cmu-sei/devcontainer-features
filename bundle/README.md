@@ -411,7 +411,7 @@ Setting `aws_review` means:
 aws bedrock put-account-data-retention --mode inherit --region us-gov-east-1
 ```
 
-(`inherit` is the unconfigured default: it defers to each model's own default rather than expressing a preference. The modes form an ordered scale — `none` < `default` < `aws_review` < `provider_data_share` — and a model is available when your effective mode is at or above what it requires; `inherit` is not on the scale, so it never satisfies a model that requires review. Today the **Fable** family is the only one that does; nothing released before Fable 5 is affected.)
+(`inherit` is the unconfigured default: it defers to each model's own default rather than expressing a preference. The modes form an ordered scale — `none` < `default` < `aws_review` < `provider_data_share` — and a model is available when your effective mode is at or above what it requires; `inherit` is not on the scale, so it never satisfies a model that requires review. Today the **Fable** family and **Claude Opus 5.6** (the `aws` profile's Opus) are the only ones that do; Sonnet 5.6, Opus 5.5 and everything released before Fable 5 are not affected.)
 
 The setting is per region and does **not** propagate, but only one region needs it: the `awsgov` profile calls the Anthropic models from `us-gov-east-1` only (`us-gov-west-1` appears there for a Mantle GPT model, which needs none of this).
 
