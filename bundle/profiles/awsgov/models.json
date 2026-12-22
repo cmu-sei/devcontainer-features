@@ -25,8 +25,8 @@
           "thinkingLevelMap": { "xhigh": "xhigh", "max": "max" }
         },
         {
-          "id": "us-gov.anthropic.claude-sonnet-5-5",
-          "name": "Claude Sonnet 5.5 (GovCloud)",
+          "id": "us-gov.anthropic.claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6 (GovCloud)",
           "reasoning": true,
           "input": ["text", "image"],
           "cost": { "input": 2, "output": 10, "cacheRead": 0.2, "cacheWrite": 2.5 },

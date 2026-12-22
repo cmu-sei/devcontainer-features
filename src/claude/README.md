@@ -55,7 +55,7 @@ entitlement check and the bundle's `enable-govcloud-models.sh` (`.devcontainer/s
 spawned project) read, so the models Claude Code calls are the models those scripts check
 and enable. Unpinned, a Claude Code update could move a tier
 to a model the account has not enabled. The pins also keep `sonnet` and `haiku` on
-`us-gov.anthropic.claude-sonnet-5-5` and `us-gov.anthropic.claude-haiku-5-5`, where the
+`us-gov.anthropic.claude-sonnet-5-6` and `us-gov.anthropic.claude-haiku-5-5`, where the
 built-in defaults name the older 4.5 models. Update them when GovCloud adds a model.
 
 See the [collection README](../../README.md) for the supported base, profiles, persistence, and release process.
